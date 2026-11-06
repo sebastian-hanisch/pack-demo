@@ -47,6 +47,17 @@ werden direkt verglichen.
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/containerstauung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Container oder eine Palette soll möglichst voll werden, denn jeder zusätzliche Container kostet Geld. Die Anwendung packt Kisten verschiedener Größe nacheinander in einen Laderaum und vergleicht drei Packregeln. Die einfache Regel sortiert nach Höhe und dreht keine Kiste. Die zweite Regel dreht jede Kiste in alle möglichen Lagen und sucht die tiefste freie Ecke. Die dritte verfolgt mehrere Pläne gleichzeitig und nimmt am Ende den besten. Sie sehen die gepackten Kisten in 3D und die Raumnutzung je Regel, dazu eine Schätzung, wie viele Zusatzcontainer der Rest bräuchte. Alle Kisten sind zufällig erzeugt. Gewicht und Stapelgrenzen kennt die Anwendung nicht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/containerstauung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 st.caption("🎯 Schnellstart – ein Beispielszenario laden:")
 preset_col1, preset_col2, preset_col3, preset_col4 = st.columns(4)
 with preset_col1:
@@ -287,6 +298,24 @@ das Grundprinzip aus Konstruktion und Bewertung bleibt aber dasselbe.
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/containerstauung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein Container mit Länge, Breite und Höhe und Kisten mit je drei Kantenlängen. Gesucht ist, welche Kisten in welcher Lage und an welcher Stelle im Container stehen, sodass nichts überlappt, nichts in der Luft hängt und das Volumen der untergebrachten Kisten am größten ist.
+
+| Symbol | Bedeutung |
+|---|---|
+| $L$, $W$, $H$ | Länge, Breite und Höhe des Containers |
+| $(l_i, w_i, h_i)$ | Kantenlängen der Kiste $i$ |
+| $S$ | Menge der untergebrachten Kisten |
+| $r_i$ | gewählte Lage der Kiste $i$ (Vertauschung ihrer Kantenlängen) |
+| $(x_i, y_i, z_i)$ | Ecke der Kiste $i$ mit den kleinsten Koordinaten |
+| $b_1$, $b_2$ | Breiten der Beam Search, also die Zahl der parallel verfolgten Pläne |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/containerstauung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:**
