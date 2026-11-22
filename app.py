@@ -392,7 +392,7 @@ sechs Rotationen, geometrische statt reiner Kapazitätsnebenbedingung, plus
 Stützungsbedingung) NP-schwer - eine Reduktion, kein bloßes Analogieargument.
 
 **Was die drei Heuristiken tatsächlich lösen:** Keine stellt dieses Programm auf - alle
-drei sind gierige Konstruktionsverfahren ohne Rückwärtssuche. Für **Schichten-basiert**
+drei sind gierige Konstruktionsverfahren ohne Backtracking. Für **Schichten-basiert**
 ist kein Worst-Case-Gütegarantie bekannt (bewusst als einfache, intuitive Baseline
 gedacht, nicht als konkurrenzfähige Heuristik). Für **Extreme-Point** (Crainic, Perboli &
 Tadei 2008, "Extreme Point-Based Heuristics for Three-Dimensional Bin Packing") gilt
