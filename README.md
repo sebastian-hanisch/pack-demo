@@ -3,7 +3,7 @@
 **[→ Demo live ausprobieren](https://sebastianhanisch-pack-demo.streamlit.app/)**
 
 Interaktive Demo zur dreidimensionalen Beladung eines Containers oder einer Palette.
-Drei selbst implementierte Heuristiken werden direkt verglichen. Bewusst schlanker
+Drei ohne Fremdpaket implementierte Heuristiken werden direkt verglichen. Bewusst schlanker
 gehalten als die Tourenplanung-Demo (drei Heuristiken statt fünf, kein externer Solver),
 aber mit denselben Komfortfunktionen für gutes Verständnis. Teil des Demo-Portfolios für
 die Website "Sebastian Hanisch – Operations Research und Machine Learning".
