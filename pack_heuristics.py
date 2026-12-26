@@ -8,7 +8,8 @@ Drei selbst implementierte Heuristiken für das 3D-Bin-Packing-Problem
   Baseline für den Vergleich.
 
 - extreme_point_packing: verfolgt eine Liste konkurrierender Eckpunkte
-  (Crainic, Perboli, Tadei 2008) und füllt Lücken zwischen unterschiedlich
+  (vereinfacht nach Crainic, Perboli, Tadei 2008: ohne die Projektion der
+  Punkte auf Nachbarboxen und Wände) und füllt Lücken zwischen unterschiedlich
   großen Boxen gezielter. In der Regel deutlich bessere Raumnutzung als die
   Baseline, kostet aber mehr Rechenzeit.
 
@@ -142,7 +143,9 @@ def _best_placement(points, dims, placed_pairs, container_dim):
 
 def _new_extreme_points(pos, dim, existing_points):
     """Leitet aus den drei "fernen" Ecken einer neu platzierten Box neue
-    Kandidatenpunkte ab und hängt noch nicht vorhandene an eine NEUE Liste an
+    Kandidatenpunkte ab (vereinfacht: die Ecken werden direkt übernommen;
+    Crainic u. a. projizieren sie zusätzlich auf Nachbarboxen und Wände)
+    und hängt noch nicht vorhandene an eine NEUE Liste an
     - verändert existing_points nicht, wichtig für monobeam_packing, wo
     derselbe points-Zustand von mehreren Nachfolgezuständen aus verzweigt
     wird. War zuvor identisch dupliziert in extreme_point_packing und

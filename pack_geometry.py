@@ -109,10 +109,8 @@ def is_supported(pos, dim, placed_boxes, eps=EPS):
 
 def contact_area(pos, dim, placed_boxes, container_dim, eps=EPS):
     """Wie viel Fläche einer Box (Boden, Rückwand, linke Wand) tatsächlich
-    an etwas Festem anliegt - Containerwänden ODER anderen Boxen. Aus der
-    Container-Loading-Literatur (Crainic, Perboli, Tadei 2008, "Extreme
-    Point-Based Heuristics for Three-Dimensional Bin Packing"): eine Box,
-    die an mehreren Seiten satt anliegt, sitzt kompakter als eine, die nur
+    an etwas Festem anliegt - Containerwänden ODER anderen Boxen. Die Idee:
+    eine Box, die an mehreren Seiten satt anliegt, sitzt kompakter als eine, die nur
     zufällig eine tiefe Koordinate hat, aber eigentlich frei zwischen
     Lücken schwebt (positionsbezogen statt geometrisch).
 

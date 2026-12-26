@@ -40,7 +40,7 @@ st.markdown(
     """
 Interaktive Demo zur dreidimensionalen Beladung eines Containers oder einer Palette.
 Drei selbst implementierte Heuristiken – eine **schichtenweise** Vorgehensweise (wie man
-intuitiv von Hand packen würde, ohne Rotation), eine fortgeschrittene **Extreme-Point**-
+intuitiv von Hand packen würde, ohne Rotation), eine vereinfachte **Extreme-Point**-
 Methode (füllt Lücken zwischen unterschiedlich großen Boxen gezielt) und **Beam Search**
 (verfolgt mehrere Teil-Packungen parallel, nachweislich monoton in der Beam-Breite) –
 werden direkt verglichen.
@@ -267,7 +267,9 @@ with st.expander("Wie funktioniert diese Demo?"):
 - *Extreme-Point:* Verfolgt eine Liste konkurrierender Eckpunkte, an denen die nächste Box
   platziert werden könnte, und probiert dort alle 6 Rotationen durch - füllt Lücken
   zwischen unterschiedlich großen Boxen gezielter und erreicht dadurch meist deutlich
-  bessere Raumnutzung als die Baseline.
+  bessere Raumnutzung als die Baseline. Vereinfacht nach Crainic, Perboli und Tadei (2008):
+  neue Punkte sind nur die drei fernen Ecken der gesetzten Box, ohne die Verschiebung der
+  Punkte bis zur nächsten Box oder Wand, die die Arbeit beschreibt.
 - *Beam Search:* Verfolgt mehrere Teil-Packungen parallel statt nur einer - als
   geordnete, nummerierte "Slots", die nacheinander gefüllt werden. Jeder Slot wählt
   sofort das beste Element aus einem mit allen Slots geteilten Kandidatenpool, bevor der
@@ -347,7 +349,8 @@ Trennrichtungs-Variablen $\sigma_{ij}^{+x}, \sigma_{ij}^{-x}, \sigma_{ij}^{+y},
 \sigma_{ij}^{-y}, \sigma_{ij}^{+z}, \sigma_{ij}^{-z}$ (= 1, wenn $i$ auf der jeweiligen
 Achse vollständig auf einer Seite von $j$ liegt) - die gebräuchliche disjunktive Form für
 Packungs-MILPs, linearisiert über eine hinreichend große Konstante $M$ (Chen, Lee & Shen
-1995, "An analytical model for the container loading problem"):
+1995, "An analytical model for the container loading problem", hier nach der Darstellung
+bei Mareček, arXiv 1412.2526):
 """
     )
     st.latex(
@@ -374,8 +377,7 @@ gibt es nur einmal je ungeordnetem Paar $i<j$ (sechs Variablen - links/rechts, v
 unter/über -, wie bei Chen et al.).
 
 Die Stützungs-Nebenbedingung (keine schwebenden Boxen) ist oben bewusst NICHT
-mitlinearisiert - sie ist keine Standard-Nebenbedingung der klassischen
-Container-Loading-Literatur, sondern eine physikalische Realitäts-Ergänzung dieser Demo
+mitlinearisiert - sie ist eine physikalische Realitäts-Ergänzung dieser Demo
 (siehe README), deren exakte Formulierung eine 2D-Flächendeckungsbedingung pro Box wäre
 (jeder Punkt der Grundfläche muss von der Vereinigung der Deckflächen tragender Boxen
 überdeckt sein) - im Code direkt als `is_supported()` geprüft statt aufwendig linearisiert,
@@ -384,22 +386,23 @@ da ohnehin keine der drei Heuristiken dieses Programm tatsächlich löst (siehe 
 **Warum NP-schwer:** Beschränkt auf Boxen mit $w_i = h_i = 1$ und einen Container
 $(L, 1, 1)$ reduziert sich das Problem exakt auf die Wahl einer Teilmenge $S \subseteq I$
 mit $\sum_{i \in S} l_i \leq L$, die das platzierte Volumen $\sum_{i \in S} l_i$
-maximiert - das klassische **0/1-Rucksackproblem** (Karp 1972; schwach NP-schwer, mit
-pseudopolynomieller DP in $O(nL)$ lösbar, aber NP-schwer für in $n$ polynomiell
-beschränkte Bitlängen der $l_i$, siehe Garey & Johnson 1979). Da dieser Spezialfall
+maximiert - die Optimierungsform des **Teilsummenproblems** (Subset Sum), also des
+0/1-Rucksackproblems, bei dem Wert gleich Gewicht ist. Es ist schwach NP-schwer: NP-schwer,
+bei ganzzahligen Längen aber mit dynamischer Programmierung in $O(nL)$ lösbar
+(pseudopolynomiell; Jeff Erickson, [Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/),
+Kapitel 12). Da dieser Spezialfall
 bereits NP-schwer ist, ist auch die allgemeine 3D-Variante (beliebige Boxgrößen, bis zu
 sechs Rotationen, geometrische statt reiner Kapazitätsnebenbedingung, plus
 Stützungsbedingung) NP-schwer - eine Reduktion, kein bloßes Analogieargument.
 
 **Was die drei Heuristiken tatsächlich lösen:** Keine stellt dieses Programm auf - alle
 drei sind gierige Konstruktionsverfahren ohne Backtracking. Für **Schichten-basiert**
-ist kein Worst-Case-Gütegarantie bekannt (bewusst als einfache, intuitive Baseline
-gedacht, nicht als konkurrenzfähige Heuristik). Für **Extreme-Point** (Crainic, Perboli &
-Tadei 2008, "Extreme Point-Based Heuristics for Three-Dimensional Bin Packing") gilt
-dasselbe - in der Literatur werden Extreme-Point-Verfahren empirisch statt über eine
-bewiesene Worst-Case-Schranke bewertet, hier ebenso (siehe Benchmark-Abschnitt im
-README). Eine erfundene Gütegarantie ohne Beleg wäre unehrlich - keine wird hier
-behauptet.
+wird keine Worst-Case-Gütegarantie behauptet (bewusst als einfache, intuitive Baseline
+gedacht, nicht als konkurrenzfähige Heuristik). Für **Extreme-Point** (vereinfacht nach
+Crainic, Perboli & Tadei 2008, "Extreme Point-Based Heuristics for Three-Dimensional Bin
+Packing") ebenfalls nicht: die Arbeit bewertet ihre Verfahren mit Rechenexperimenten
+(gelesen an der Vorabfassung CIRRELT-2007-41), hier genauso (siehe Benchmark-Abschnitt im
+README).
 
 **Beam Search / monobeam_packing** ist die einzige der drei mit einer tatsächlich
 bewiesenen (und über eine breite Stichprobe getesteten) Eigenschaft: für Beam-Breiten

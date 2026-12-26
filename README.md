@@ -33,10 +33,13 @@ aufgeteilt wurde):
     angeordnet - wie man intuitiv von Hand packen würde. Einfach und schnell,
     verschwendet aber Raum bei unterschiedlich hohen Boxen innerhalb einer Schicht.
     Dient als feste Baseline für den Vergleich.
-  - *Extreme-Point* (Crainic, Perboli, Tadei 2008): verfolgt eine Liste konkurrierender
-    Eckpunkte, probiert dort alle 6 Rotationen jeder Box durch und bevorzugt die
-    unterste/hinterste/linkeste zulässige Position. Füllt Lücken zwischen
-    unterschiedlich großen Boxen gezielter als die Baseline.
+  - *Extreme-Point* (vereinfacht nach Crainic, Perboli, Tadei 2008): verfolgt eine Liste
+    konkurrierender Eckpunkte, probiert dort alle 6 Rotationen jeder Box durch und
+    bevorzugt die unterste/hinterste/linkeste zulässige Position. Füllt Lücken zwischen
+    unterschiedlich großen Boxen gezielter als die Baseline. Vereinfachung: Aus jeder
+    gesetzten Box entstehen nur ihre drei fernen Ecken; die Arbeit verschiebt diese Punkte
+    zusätzlich bis zur nächsten Box oder Wand (bis zu sechs neue Punkte je Box,
+    gelesen an der Vorabfassung CIRRELT-2007-41).
   - *Beam Search:* verfolgt mehrere Teil-Packungen parallel statt nur einer - pro Box
     werden mehrere Kandidatenpositionen erzeugt, die insgesamt besten Teilzustände
     bleiben im Rennen. Im Schnitt etwas besser als Extreme-Point (siehe Benchmark
@@ -632,9 +635,9 @@ nicht garantiert. Alle vier Presets zeigen das jetzt korrekt:
 
 ### Gibt es eine schlauere Bewertungsgröße als DBL? Nachgefragt und getestet
 
-DBL ist bewährt, aber nicht zwangsläufig optimal - naheliegende Nachfrage: gibt es aus
-der Container-Loading-Literatur etwas Besseres? Ein bekannter Ansatz (u. a. bei
-Crainic/Perboli/Tadei selbst diskutiert): **Kontaktfläche maximieren** - eine Box, die
+DBL ist nicht zwangsläufig optimal - naheliegende Nachfrage: gibt es aus
+der Container-Loading-Literatur etwas Besseres? Ein naheliegender Ansatz:
+**Kontaktfläche maximieren** - eine Box, die
 an mehreren Seiten (Boden, Rückwand, linke Wand oder andere Boxen) satt anliegt, sitzt
 kompakter als eine, die nur zufällig eine tiefe Koordinate hat.
 
@@ -649,9 +652,8 @@ Stichproben-Raster) und in vier Varianten gegen DBL getestet:
 | Gewichtete Kombination (normierte Höhe − Gewicht × normierte Kontaktfläche) | auf 56 Instanzen scheinbar +0,51pp, auf 135 Instanzen **verschwand der Vorteil wieder** (Ø −0,2 bis −0,3pp) - ein Stichproben-Zufallseffekt, kein robuster Befund |
 
 **Keine der vier Varianten schlägt DBL robust.** Das ist selbst ein ehrliches Ergebnis,
-kein Fehlschlag der Suche - DBL ist in der Literatur nicht nur aus Bequemlichkeit
-etabliert, sondern weil es für dieses Setting bereits schwer zu schlagen ist. Bei DBL
-belassen, statt eine unbewiesene Alternative einzubauen.
+kein Fehlschlag der Suche - auf diesen Instanzen ist DBL schon schwer zu schlagen. Bei
+DBL belassen, statt eine unbewiesene Alternative einzubauen.
 
 
 
